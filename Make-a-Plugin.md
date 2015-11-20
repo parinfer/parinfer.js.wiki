@@ -1,5 +1,3 @@
-# Make a Plugin
-
 So you're thinking about making a Parinfer plugin for your favorite editor?
 Thanks, you're a huge help!  If your editor supports JavaScript or Clojure
 plugins, the reference implementation can be used as is.  If not, you can port
