@@ -14,6 +14,6 @@ Parinfer to another language by approaching it in the following order.
 [test cases]:https://github.com/shaunlebron/parinfer/tree/master/test-cases
 [Indent]:http://shaunlebron.github.io/parinfer/#indent-how-it-works
 [Paren]:http://shaunlebron.github.io/parinfer/#fixing-existing-files
-[Clojure implementation]:https://github.com/shaunlebron/parinfer/tree/master/src/parinfer
+[Clojure implementation]:https://github.com/shaunlebron/parinfer/tree/master/parinfer-lib/src/parinfer
 [formal analysis]:http://shaunlebron.github.io/parinfer/#mathematical-foundation
 [existing plugins]:http://shaunlebron.github.io/parinfer/#editor-plugins
