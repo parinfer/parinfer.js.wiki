@@ -11,9 +11,9 @@ Parinfer to another language by approaching it in the following order.
 1. __Reference__ the source code of [existing plugins].
 
 [animations]:http://shaunlebron.github.io/parinfer
-[test cases]:https://github.com/shaunlebron/parinfer/tree/master/parinfer-lib/test/parinfer/cases
+[test cases]:https://github.com/shaunlebron/parinfer/tree/master/lib/test/parinfer/cases
 [Indent]:http://shaunlebron.github.io/parinfer/#indent-how-it-works
 [Paren]:http://shaunlebron.github.io/parinfer/#fixing-existing-files
-[Clojure implementation]:https://github.com/shaunlebron/parinfer/tree/master/parinfer-lib/src/parinfer
+[Clojure implementation]:https://github.com/shaunlebron/parinfer/tree/master/lib/src/parinfer
 [formal analysis]:http://shaunlebron.github.io/parinfer/#mathematical-foundation
 [existing plugins]:http://shaunlebron.github.io/parinfer/#editor-plugins
