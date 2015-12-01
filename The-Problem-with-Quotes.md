@@ -1,4 +1,4 @@
-A perfect storm can be created by quotes and comments, throwing a wrench into Parinfer's treatment of Lisp code and causing it to corrupt strings in user code.  We've found that intention cannot be purely determined from looking at the code at a single moment in time.  Thus, the problem is to figure out how to address this impurity without introducing too much complexity to the user.  After all, we want Parinfer to adhere to the goal of "simplifying the way we write Lisp".
+A perfect storm can be created by quotes and comments, throwing a wrench into Parinfer's treatment of Lisp code and causing it to corrupt strings in user code.  We've found that _user intention_ cannot be purely determined from looking at the code at a single moment in time.  Thus, the problem is to figure out how to address this impurity without introducing too much complexity to the user.  After all, we want Parinfer to "simplify the way we write Lisp", not overcomplicate it.
 
 ## Fencing the problem
 
