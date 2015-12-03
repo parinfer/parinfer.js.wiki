@@ -17,38 +17,8 @@ Parinfer could escape quotes when found in a comment, but that would cause two p
 - commenting out code becomes non-reversible
 - some comments need literal quotes (like parsable jsdoc comments), though we could prevent escaping in these particular cases
 
-## The Trapdoor Solution
+## Solution: Hands Off when odd number quotes in a comment
 
-Perhaps a trapdoor can be setup to shutdown parinfer when we are inside the problem _fence_ (i.e. when an odd number of quotes is detected in a comment, disable parinfer)
+Parinfer should not parse code that falls within the problem _fence_ (i.e. when an odd number of quotes is detected in a comment)
 
-But the key is to make this trapdoor _one-way only_.  Do not re-enable parinfer automatically if the code looks okay afterwards, since we cannot detect when things are okay once we enter this trapdoor.  Instead, we do the following:
-
-- indicate to the user that the trapdoor was crossed and parinfer was disabled
-- the user is expected to complete their edit before manually re-enabling parinfer.
-- this allows a clear communication of user intention of what should be interpreted as _correct_.
-
-## Minimizing Falls
-
-It turns out that auto-closing quotes like those found in Atom editor can minimize the amount of times users will fall through this trapdoor.  For example, https://github.com/shaunlebron/parinfer/issues/56 is a non-problem if quotes are simplify inserted in pairs (when appropriate):
-
-Code before:
-
-```clj
-(for [col columns]
-  |
-  [:div.td {:style "max-width: 500px;"}])
-```
-
-Code after (when typing a single quote):
-
-```clj
-(for [col columns]
-  "|"
-  [:div.td {:style "max-width: 500px;"}])
-```
-
-I think we need to keep these auto-closing quotes separate from Parinfer, especially since I think Parinfer is mostly being used after debouncing multiple inputs.  The auto-closing quote needs to be done instantly, and the debouncing would interfere with this.
-
-## Conclusion
-
-I don't think this problem has a perfect solution, but I think we can keep the simpicity of Parinfer by creating this trapdoor state.  It's important to clearly communicate to the user when it is disabled due to this.  The user is already expected to have some hotkey for enabling/disabling and toggling modes, so we don't need extra controls for them to re-enable.  And this can be combined with a standard editor feature of auto-closing quotes, which users are already familiar with.
+We should expose some data to allow plugins to highlight offending areas that should be fixed before Parindent re-enables.
