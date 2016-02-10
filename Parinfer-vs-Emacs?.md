@@ -1,1 +1,1 @@
-> __Edits Welcome!__: Is it possible to perform the following examples without Parinfer in Emacs?
+> Is it possible to perform the following examples without Parinfer in Emacs? __Edits Welcome!__
