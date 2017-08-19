@@ -12,7 +12,7 @@ IntelliJ represents file content using Document objects. Unlike most editors, Do
 
 The main issue is determining when to run paren mode. I could do this on Document creation, but that will modify files even when the user doesn't do anything e.g. when indexing. Currently I do this on Editor creation, but Documents are frequently modified in the background even when not associated with an editor at all. This will commonly happen with refactorings, for example a project-wide rename.
 
-### Run Paren Mode after Editor action
+### Run Paren Mode before Editor action
 
 Another thing I tried is running paren mode right before an action is executed. This would be desirable because then file indentation would not be modified by just viewing a file, the user would actually have to edit it to provoke this change. Unfortunately this is hard - I can get a notification before an action is invoked. Unfortunately before the action is invoked there's no way to know if it will modify the file or not, and since basically everything in IntelliJ is an action even the act of opening a file or navigating away from it would trigger this. Additionally, there's no way to know which documents an action might affect, even if I keep a whitelist of mutating actions.
 
